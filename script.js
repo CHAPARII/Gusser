@@ -1,7 +1,7 @@
 let mode=""
 let round=0
 let score=0
-let currentAnswer=""
+let correctAnswer=""
 
 const logos=[
 {name:"Amazon",img:"images/logos/amazon.png"},
@@ -11,7 +11,7 @@ const logos=[
 {name:"Instagram",img:"images/logos/instagram.png"}
 ]
 
-const flag=[
+const flags=[
 {name:"India",img:"images/flags/india.png"},
 {name:"USA",img:"images/flags/usa.png"},
 {name:"Japan",img:"images/flags/japan.png"},
@@ -36,18 +36,18 @@ return
 }
 
 document.getElementById("round").innerText="Round "+round+" / 10"
-document.getElementById("score").innerText="score "+score
+document.getElementById("score").innerText="Score "+score
 
 let data=mode==="logo"?logos:flags
 let question=data[Math.floor(Math.random()*data.length)]
-correctAnsew=question.name
+correctAnswer=question.name
 
-document.getElementById("questionImage").scr+question.img
+document.getElementById("questionImage").src=question.img
 
 let options=[question.name]
 
 while(options.length<4){
-let random=data[Math.floor(Math.random()*DataTransfer.length)].name
+let random=data[Math.floor(Math.random()*data.length)].name
 if(!options.includes(random)) options.push(random)
 }
 
@@ -68,7 +68,7 @@ optionsDiv.appendChild(btn)
 function selectOption(btn,selected){
 let all=document.querySelectorAll(".option")
 
-all.forEach(b=>b.oneclick=null)
+all.forEach(b=>b.onclick=null)
 
 if(selected===correctAnswer){
 btn.classList.add("correct")
@@ -79,7 +79,7 @@ all.forEach(b=>{
 if(b.innerText===correctAnswer) b.classList.add("correct")
 })
 }
- 
+
 setTimeout(nextRound,1000)
 }
 
@@ -87,8 +87,9 @@ function endGame(){
 document.getElementById("game").classList.add("hidden")
 document.getElementById("result").classList.remove("hidden")
 document.getElementById("finalScore").innerText="Your Score: "+score+" / 10"
-} 
+}
 
 function goMenu(){
+document.getElementById("result").classList.add("hidden")
 document.getElementById("menu").classList.remove("hidden")
 }
