@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="vieewport" content="width=device-width, initial-scale=1.0">
+<title>Guessr</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+<div id="menu" class="screen">
+<h1 class="logo-title">GUSSER</h1>
+
+<div class="choice-container">
+
+<div class="choice-box" onclick="startGame('logo')">
+<img src="images/ui/logo.png">
+<p>Guess The Logo</p>
+</div>
+
+<div class="choice-box" onclick="startGame('flag')">
+<img src="images/ui/flag.png">
+<p>Guess The Flag</p>
+</div>
+
+</div>
+</div>
+
+<div id="game" class="screen hidden">
+
+<div class="topbar">
+<div id="round">Round 1/ 10</div>
+<div id="score">Score 0</div>
+</div>
+
+<div class="question-box">
+<img id="questionImage">
+</div>
+
+<div id="options" class="options"></div>
+
+</div>
+
+<div id="result" class="screen hidden">
+<h2 id="finalScore"></h2>
+<button class="playAgain" onclick="goMenu()">Play Again</button>
+</div>\
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
